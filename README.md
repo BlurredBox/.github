@@ -33,7 +33,7 @@ A model is only as trustworthy as your ability to instantly un-deploy it.
 ## Team
 
 - **[Harutyun Kesablyan](https://github.com/Harut200)** — Co-founder · Product & AI Integration
-- **Arameh Haghverdian** — Co-founder · Infrastructure, Backend & DevOps
+- **[Arameh Haghverdian](https://github.com/arameh64)** — Co-founder · Infrastructure, Backend & DevOps
 
 Based in Yerevan, Armenia 🇦🇲
 
