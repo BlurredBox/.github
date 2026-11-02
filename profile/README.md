@@ -1,44 +1,48 @@
-# BlurredBox AGD
+# BlurredBox
 
-**Rollback-first governance for production ML systems.**
+**Governance for production ML systems: know when a model is going wrong, and keep every response under your control.**
 
-Every ML monitoring tool on the market is a smoke alarm: it detects failure and tells a human. BlurredBox is the sprinkler system — it predicts model degradation *before* metrics breach, and autonomously rolls back to a known-good state in milliseconds. No dashboard vigil. No 3 AM page. No bad predictions reaching your users.
+Most ML monitoring tools stop at a dashboard. BlurredBox AGD watches deployed models, raises the changes that deserve attention, routes them to the people who own the decision, and keeps a full record of what was seen and done. Our long-term goal is predictive governance: warning before a model degrades, and acting within policy limits the customer sets.
 
 ---
 
-## How it works
+## What AGD does today
 
-| Layer | What it does |
+| Part | What it does |
 | --- | --- |
-| **GRU Failure Predictor** | A recurrent network watches a 64-timestep window of system telemetry and forecasts failure probability before it manifests |
-| **PSI Drift Forecaster** | Tracks per-feature distribution shift against the training baseline — and extrapolates the trajectory, not just the threshold |
-| **Calibration Layer** | Temperature scaling makes failure probabilities trustworthy enough to act on autonomously |
-| **C Enforcement Daemon** | A compiled daemon outside the Python failure domain executes rollback over ZeroMQ — **sub-5 ms decision latency** |
-| **Governance DSL** | Risk policies as declarative, auditable, version-controlled code |
+| **Drift detection** | Compares each window of a model's inputs and scores with a reference using several statistical tests, per feature and across features, and alerts when the change is significant |
+| **Alerting and escalation** | Routes each alert by role and team, lets operators escalate to the right group, and records acknowledgements and responses |
+| **Operator desktop app** | macOS, Windows and Linux app that delivers alerts as they happen, with the context behind them |
+| **Edge agent** | Runs inside the customer's network, reads from their data sources and sends only signed, minimised measurements out over mutual TLS |
+| **Policy and access control** | Role-based access, group policy as version-controlled configuration, and two-person approval for changes to protected parts of the system |
+| **SDKs** | Python, Java, C#, C++ and Rust clients |
 
-A model is only as trustworthy as your ability to instantly un-deploy it.
+Customer actions stay with the customer: AGD alerts and records; any automated response runs through systems the customer owns.
 
-## Traction
+## What we are building next
 
-- 🥇 **1st place** — NUACA / LISS24 Erasmus+ competition
-- 🥈 **2nd internationally** — LISS24, Tbilisi
-- **153,000+ lines** of Python, C, JavaScript, and shell — built by two founders, zero outside capital
+Predictive governance: forecasting model degradation before standard metrics breach, and policy-bound automated responses, including rollback to a known-good model version.
+
+## Recognition and programs
+
+- **Top 10 finalist**, Seaside Startup Summit
+- **Plug and Play** pre-accelerator program (current)
+- **1st place**, NUACA / LISS24 Erasmus+ competition
+- **2nd place internationally**, LISS24, Tbilisi
 
 ## Read more
 
-- 📖 [Predictive Rollback: An Architecture for Autonomous Governance of Production ML Systems](https://kesablyanharut.medium.com/predictive-rollback-an-architecture-for-autonomous-governance-of-production-ml-systems-d8f39f24751e)
-- ⚡ [Zero-Latency Governance: How We Built a Self-Healing ML Pipeline](https://kesablyanharut.medium.com/zero-latency-governance-how-we-built-a-self-healing-ai-pipeline-e618520f417a)
-- 🛠️ [Architecting Autonomy: The CLI-First Stack Behind Our 24/7 Agents](https://kesablyanharut.medium.com/architecting-autonomy-the-cli-first-stack-powering-our-24-7-ai-agents-c629964d7cc0)
+- [Predictive Rollback: An Architecture for Autonomous Governance of Production ML Systems](https://kesablyanharut.medium.com/predictive-rollback-an-architecture-for-autonomous-governance-of-production-ml-systems-d8f39f24751e)
+- [Zero-Latency Governance: How We Built a Self-Healing ML Pipeline](https://kesablyanharut.medium.com/zero-latency-governance-how-we-built-a-self-healing-ai-pipeline-e618520f417a)
+- [Architecting Autonomy: The CLI-First Stack Behind Our 24/7 Agents](https://kesablyanharut.medium.com/architecting-autonomy-the-cli-first-stack-powering-our-24-7-ai-agents-c629964d7cc0)
 
 ## Team
 
-- **[Harutyun Kesablyan](https://github.com/Harut200)** — Co-founder · Product & AI Integration
-- **[Arameh Haghverdian](https://github.com/arameh64)** — Co-founder · Infrastructure, Backend & DevOps
+- **[Harutyun Kesablyan](https://github.com/Harut200)**, Co-founder and Chief AI Engineer: model development, data, evaluation and governance
+- **[Arameh Haghverdian](https://github.com/arameh64)**, Co-founder and Chief Low-Level Engineer: platform engineering, infrastructure and systems integration
 
-Based in Yerevan, Armenia 🇦🇲
+Based in Yerevan, Armenia.
 
 ---
 
-> ℹ️ The BlurredBox core platform is closed-source and lives in private repositories within this organization. For an open-source sample of our engineering approach, see [SagaMind](https://github.com/Harut200/SagaMind) — a formally verified, transaction-safe multi-agent runtime.
-
-**Interested in a pilot?** We work with early-stage teams running ML in production. Reach out via [Medium](https://kesablyanharut.medium.com) or open a discussion.
+The BlurredBox core platform is closed source and lives in private repositories in this organization. For an open-source sample of our engineering, see [SagaMind](https://github.com/BlurredBox/SagaMind), a formally verified, transaction-safe multi-agent runtime.
